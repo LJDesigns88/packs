@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#343438"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient></defs>
+  <rect width="512" height="512" rx="114" fill="url(#g)"/>
+  <g transform="translate(256 256) scale(11.6) translate(-14 -14)">
+    <path fill="#fff" stroke="#fff" stroke-width=".5" stroke-linejoin="round" d="M6.5 3.75L7.75 2.5L9 3.75L10.25 2.5L11.5 3.75L12.75 2.5L14 3.75L15.25 2.5L16.5 3.75L17.75 2.5L19 3.75L20.25 2.5L21.5 3.75V24.25L20.25 25.5L19 24.25L17.75 25.5L16.5 24.25L15.25 25.5L14 24.25L12.75 25.5L11.5 24.25L10.25 25.5L9 24.25L7.75 25.5L6.5 24.25Z"/>
+    <path fill="none" stroke="#1b1b1d" stroke-width=".8" d="M8.1 6.6h11.8M8.1 21.4h11.8"/>
+    <path fill="#1b1b1d" d="M14 9l1.5 3.5L19 14l-3.5 1.5L14 19l-1.5-3.5L9 14l3.5-1.5z"/>
+  </g>
+</svg>
