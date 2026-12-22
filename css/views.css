@@ -860,6 +860,7 @@
   margin: 2px 0 12px;
   color: var(--text-2);
 }
+.setup > p b,
 .steps p b {
   color: var(--text);
   font-weight: 500;

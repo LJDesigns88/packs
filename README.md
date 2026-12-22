@@ -20,14 +20,14 @@ This repository has to be public, because a free GitHub account can only host pu
 
 ## Part 2. Turn on sync and backup
 
-Time: about 3 minutes. Cost: free.
+Time: about 3 minutes. Cost: free. You can skip this part, or do it later.
 
 Without sync, your data lives only in the browser you use. With sync, it is also saved in a second repository that is private, so only you can open it. Your phone and computer then always show the same thing.
 
 1. Open your site and press Settings.
 2. Under "Sync and backup", press "Create repository". GitHub opens with everything filled in. Keep it on Private and press the green button.
 3. Go back to Packs and press "Make a key". GitHub opens again.
-4. Under "Repository access", pick "Only select repositories" and choose packs-data.
+4. Under "Repository access", pick "Only select repositories" and choose packs-data. Leave the rest as it is.
 5. Press "Generate token" at the bottom and copy the key.
 6. Go back to Packs, paste the key and press Connect.
 

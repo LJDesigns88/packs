@@ -61,11 +61,11 @@ function ConnectForm() {
     setBusy(false);
   };
   return html`<form class="card setup" onSubmit=${go_}>
-    <p>Packs can keep your data in a private GitHub repository that only you can open. It backs everything up and keeps your phone and computer in step. It\u2019s free and takes about 3 minutes.</p>
+    <p><b>You can skip this.</b> Your data is then saved in this browser only, so save a backup file now and then. With sync, everything is backed up by itself, and your phone and computer always show the same thing. It\u2019s free and takes about 3 minutes.</p>
     <ol class="steps">
-      ${step(1, 'Make a private place for your data', html`Press the button, then press <b>Create repository</b>. Keep it on <b>Private</b>.`, html`<${Out} href=${NEW_REPO}>Create repository<//>`)}
-      ${step(2, 'Make a key for it', html`Under <b>Repository access</b>, pick <b>Only select repositories</b> and choose <b>${repo || REPO}</b>. Then press <b>Generate token</b> at the bottom and copy it.`, html`<${Out} href=${NEW_KEY}>Make a key<//>`)}
-      ${step(3, 'Paste the key here', 'It\u2019s kept on this device only. If you already set up another device, paste the code from there instead.', html`<div class="field">
+      ${step(1, 'Make a private place for your data', html`The button opens GitHub with everything filled in. Leave it on <b>Private</b> so only you can open it. Press <b>Create repository</b>, then come back here.`, html`<${Out} href=${NEW_REPO}>Create repository<//>`)}
+      ${step(2, 'Make a key for it', html`The button opens GitHub again. Under <b>Repository access</b>, pick <b>Only select repositories</b> and choose <b>${repo || REPO}</b>. Leave the rest as it is. Press <b>Generate token</b> at the bottom, copy the key, then come back here.`, html`<${Out} href=${NEW_KEY}>Make a key<//>`)}
+      ${step(3, 'Paste the key here', html`Then press <b>Connect</b>, and you\u2019re done. The key is kept on this device only. If you already set up another device, paste the code from there instead.`, html`<div class="field">
         <input type="password" aria-label="GitHub key" aria-invalid=${!!error} autocomplete="off" placeholder="github_pat_\u2026" value=${key} onInput=${(e) => setKey(e.target.value)} />
         <${Button} kind="blue" type="submit" busy=${busy} disabled=${!key.trim()}>${busy ? 'Connecting' : 'Connect'}<//>
       </div>
