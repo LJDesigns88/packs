@@ -42,16 +42,19 @@ Start on your computer. Open Packs, press Settings, then "Add your phone or anot
 
 On an iPhone:
 
-1. Open your site in Safari, press the Share button and then "Add to Home Screen".
-2. On the computer, press "Copy code" and send the code to yourself in a private way, for example with the Notes app.
-3. On the phone, open Packs from the Home Screen. Press More, then Settings.
-4. Paste the code into the box in step 3 and press Connect.
+1. Open your site in Safari. Press the Page Menu button at the bottom, on the left side of the address bar, then press Share. If you have a Share button instead, press that one.
+2. Scroll down and press "Add to Home Screen". Keep "Open as Web App" on and press Add.
+3. On the computer, press "Copy code" and send the code to yourself in a private way, for example with the Notes app.
+4. On the phone, open Packs from the Home Screen. Press More, then Settings.
+5. Paste the code into the box under "Paste the key here" and press Connect.
+
+Always open Packs from the Home Screen after that. The Home Screen version keeps its own data, separate from Safari.
 
 On an Android phone:
 
 1. Point the camera at the code on your computer screen and open the link.
 2. Press Connect.
-3. Open the menu in Chrome and press "Add to Home screen".
+3. In Chrome, press the three dots next to the address bar, then "Install and create shortcut", then "Install".
 
 The code opens your data, so treat it like a password. Delete the message once your phone is connected.
 
