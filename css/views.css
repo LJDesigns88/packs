@@ -392,6 +392,7 @@
 }
 .stat {
   display: block;
+  container-type: inline-size;
   padding: 17px 20px 18px;
   background: var(--card);
   text-align: left;
@@ -403,13 +404,16 @@
   font-size: 0.8125rem;
   color: var(--text-3);
 }
+/* A long amount gets smaller, so it never breaks in two. */
 .stat-value {
+  --size: 1.4375rem;
   display: block;
   margin: 3px 0 1px;
-  font-size: 1.4375rem;
+  font-size: min(var(--size), 100cqi / (var(--letters) * 0.6));
   font-weight: 600;
-  line-height: 1.25;
+  line-height: calc(var(--size) * 1.25);
   letter-spacing: -0.022em;
+  white-space: nowrap;
 }
 .stat-link:active {
   background: var(--raised);
@@ -1157,7 +1161,7 @@ main > .banner,
     padding: 14px 16px;
   }
   .stat-value {
-    font-size: 1.3125rem;
+    --size: 1.3125rem;
   }
   .stats-6 .stat:last-child:nth-child(odd) {
     grid-column: 1 / -1;

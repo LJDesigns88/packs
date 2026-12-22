@@ -77,7 +77,7 @@ Your profit is never a set number. It is the sale price, minus the fees and ship
 
 The fee on a new sale is an estimate. You can change it on any sale. To change what Packs fills in, open Settings and look under "Places you sell".
 
-Receipts are read on your own device, for free. PDFs and screenshots work best. A blurry photo may come out wrong or empty, so always check before you save. If you get a lot of those, you can turn on "Read with Claude" in Settings. It is much better at messy photos, uses your own key, and costs about 2 to 4 cents a receipt.
+Receipts are read on your own device, for free. The very first one needs internet, because the reader has to download. PDFs and screenshots work best. A blurry photo may come out wrong or empty, so always check before you save. If you get a lot of those, you can turn on "Read with Claude" in Settings. It is much better at messy photos, uses your own key, and costs about 2 to 4 cents a receipt.
 
 If you do not use sync, press "Save a backup file" in Settings now and then. Browsers can delete the data of websites you have not opened in a while.
 

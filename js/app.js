@@ -122,7 +122,8 @@ function More() {
 function DropHint() {
   const [over, setOver] = useState(false);
   const depth = useRef(0);
-  useEffect(() => {
+  // Listens from the very first picture on, so a quick key press or paste is never missed.
+  useLayoutEffect(() => {
     const files = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
     const on = {
       dragenter: (e) => {

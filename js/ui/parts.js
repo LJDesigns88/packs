@@ -165,8 +165,8 @@ export const Profit = ({ value, plain }) =>
     ? html`<span class="faint">No cost yet</span>`
     : html`<span class=${value < -0.004 ? 'loss' : value > 0.004 ? 'gain' : ''}>${plain ? money(value) : signedMoney(value)}</span>`;
 
-export const Stat = ({ label, value, sub, onClick }) => {
-  const inside = html`<span class="stat-label">${label}</span><span class="stat-value">${value}</span>${sub && html`<span class="stat-sub">${sub}</span>`}`;
+export const Stat = ({ label, value, tone, sub, onClick }) => {
+  const inside = html`<span class="stat-label">${label}</span><span class=${cx('stat-value', tone)} style=${`--letters:${value.length}`}>${value}</span>${sub && html`<span class="stat-sub">${sub}</span>`}`;
   return onClick
     ? html`<button type="button" class="stat stat-link" onClick=${onClick}>${inside}</button>`
     : html`<div class="stat">${inside}</div>`;

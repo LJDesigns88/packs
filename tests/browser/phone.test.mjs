@@ -128,10 +128,29 @@ describe('on a phone', { concurrency: 4 }, () => {
         .slice(0, 3)
         .map((el) => `${el.tagName}.${el.className.baseVal ?? el.className}`);
     });
-  const fits = async (app) => {
+  /** Amounts that are cut in half by the end of a line, like $1,234.5 with a lonely 0 below it. */
+  const cutAmounts = (page, where) =>
+    page.evaluate((selector) => {
+      const cut = [];
+      const range = document.createRange();
+      for (const root of document.querySelectorAll(selector)) {
+        const words = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let text = words.nextNode(); text; text = words.nextNode()) {
+          if (text.parentElement.closest('.hidden-text')) continue;
+          for (const m of text.data.matchAll(/[+\u2212]?\$?\d[\d,.]*%?/g)) {
+            range.setStart(text, m.index);
+            range.setEnd(text, m.index + m[0].length);
+            const tops = [...range.getClientRects()].filter((box) => box.width > 0.5).map((box) => box.top);
+            if (Math.max(...tops) - Math.min(...tops) > 4) cut.push(`${m[0]} is cut in half`);
+          }
+        }
+      }
+      return cut.slice(0, 3);
+    }, where);
+  const fits = async (app, wholeAmounts = '.stats') => {
     const pages = ['/', '/orders', '/sales', '/stock', '/restock', '/data', '/data/products', '/data/reports', '/data/history', '/settings', '/more', '/orders/o', '/sales/s', '/stock/p'];
     const wrong = [];
-    for (const width of [320, 390, 768, 1000, 1280, 1680]) {
+    for (const width of [320, 390, 768, 1000, 1185, 1280, 1680]) {
       await app.page.setViewportSize({ width, height: 850 });
       for (const path of pages) {
         await app.go(path);
@@ -143,6 +162,7 @@ describe('on a phone', { concurrency: 4 }, () => {
           await app.page.waitForTimeout(100);
           found = await tooWide(app.page);
         }
+        found.push(...(await cutAmounts(app.page, wholeAmounts)));
         if (found.length) wrong.push(`${width} ${path}: ${found}`);
       }
     }
@@ -153,7 +173,7 @@ describe('on a phone', { concurrency: 4 }, () => {
     const app = await packs.open(setup);
     await app.press('Look around with example data');
     await app.sees('Next up');
-    await fits(app);
+    await fits(app, '#app');
   });
   test('every screen fits with nothing in it yet', async () => fits(await packs.open(setup)));
   test('every screen fits with names and numbers that are far too long', async () => {

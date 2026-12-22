@@ -2,6 +2,7 @@
 
 import { toLines } from '../core/rows.js';
 import { decode, draw, prepare, sizeOf } from './image.js';
+import { download, loaded } from './index.js';
 
 const lib = (path) => new URL(`../../lib/tesseract/${path}`, import.meta.url).href;
 const MAX_PIXELS = 12e6;
@@ -14,23 +15,30 @@ let busy = 0;
 
 function reader() {
   clearTimeout(idle);
-  starting ||= (async () => {
-    const { default: tesseract } = await import('../../lib/tesseract/tesseract.js');
-    const worker = await tesseract.createWorker('eng', 1, {
-      workerPath: lib('worker.js'),
-      corePath: lib('core-simd-lstm.wasm.js'),
-      langPath: lib('eng.traineddata.gz').replace('/eng.traineddata.gz', ''),
+  starting ||= loaded(start());
+  starting.catch(() => (starting = null));
+  return starting;
+}
+
+async function start() {
+  const files = { workerPath: lib('worker.js'), corePath: lib('core-simd-lstm.wasm.js') };
+  const language = lib('eng.traineddata.gz');
+  const [{ default: tesseract }] = await Promise.all([import('../../lib/tesseract/tesseract.js'), download(...Object.values(files), language)]);
+  const worker = await new Promise((resolve, reject) => {
+    const options = {
+      ...files,
+      langPath: language.slice(0, language.lastIndexOf('/')),
       workerBlobURL: false,
       cacheMethod: 'none',
       logger: (m) => {
         if (m.status === 'recognizing text') report(m.progress);
       },
-    });
-    await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '220' });
-    return worker;
-  })();
-  starting.catch(() => (starting = null));
-  return starting;
+      errorHandler: reject, // without this it waits forever when something in it breaks
+    };
+    tesseract.createWorker('eng', 1, options).then(resolve, reject);
+  });
+  await worker.setParameters({ tessedit_pageseg_mode: '11', user_defined_dpi: '220' });
+  return worker;
 }
 
 /** Loads the reader early, so it is ready by the time a picture is picked. */

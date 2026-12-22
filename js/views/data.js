@@ -70,7 +70,7 @@ function Charts({ app, all, filter, range }) {
   return html`
     <${NoCost} app=${app} sold=${scoped.sold} />
     <div class="stats stats-6">
-      <${Stat} label="Profit" value=${html`<${Profit} value=${t.profit} plain />`} sub=${t.sales > t.unknownSales ? `${money(t.profit / (t.sales - t.unknownSales))} a sale` : ''} />
+      <${Stat} label="Profit" value=${money(t.profit)} tone=${t.profit < 0 ? 'loss' : t.profit > 0 && 'gain'} sub=${t.sales > t.unknownSales ? `${money(t.profit / (t.sales - t.unknownSales))} a sale` : ''} />
       <${Stat} label="Sales" value=${money(t.revenue)} sub=${plural(t.sales, 'sale')} />
       ${!filter.channelId && html`<${Stat} label="Paid for orders" value=${money(t.spent)} sub=${plural(t.orders, 'order')} />`}
       <${Stat} label="You keep" value=${share(t.margin)} sub="Of every sale" />

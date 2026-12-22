@@ -67,6 +67,24 @@ describe('keeping data safe', { concurrency: 4 }, () => {
     await app.done();
   });
 
+  test('a reader that does not download says so, and works on the next try', async () => {
+    const parts = { 'eng.traineddata.gz': 'sale-ebay-phone', 'core-simd-lstm.wasm.js': 'sale-ebay-phone', 'pdf.min.mjs': 'invoice-table', 'pdf.worker.min.mjs': 'invoice-table' };
+    await Promise.all(
+      Object.entries(parts).map(async ([part, sample]) => {
+        const sale = sample.startsWith('sale');
+        const app = await packs.open(setup);
+        await app.context.route(`**/${part}`, (route) => route.abort());
+        await app.page.keyboard.press(sale ? 's' : 'n');
+        await app.attach(samples[sample]);
+        await app.sheet.getByText('The reader couldn\u2019t load. It needs the internet the first time.').waitFor({ timeout: 15_000 });
+        await app.context.unroute(`**/${part}`);
+        await app.attach(samples[sample]);
+        await app.filledIn(sale ? 'screenshot' : 'receipt');
+        await app.done();
+      }),
+    );
+  });
+
   test('a receipt is kept even when you save before it has been read', async () => {
     const app = await packs.open(setup);
     let go;

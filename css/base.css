@@ -61,7 +61,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   overscroll-behavior: none;
-  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+  scrollbar-color: rgb(255 255 255 / 0.22) var(--bg);
 }
 html.has-sheet {
   overflow: hidden;
@@ -76,6 +76,7 @@ body {
   line-height: 1.45;
   letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
+  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
 }
 /* A very long name breaks onto the next line instead of pushing the screen wide. */
 main,

@@ -1,13 +1,15 @@
 // Reads PDF invoices on this device. Nothing is uploaded.
 
 import { toLines } from '../core/rows.js';
+import { download, loaded } from './index.js';
 
 const lib = (path) => new URL(`../../lib/pdfjs/${path}`, import.meta.url).href;
 let engine;
 
 function load() {
-  engine ||= import('../../lib/pdfjs/pdf.min.mjs').then((pdfjs) => {
-    pdfjs.GlobalWorkerOptions.workerSrc = lib('pdf.worker.min.mjs');
+  const worker = lib('pdf.worker.min.mjs');
+  engine ||= loaded(Promise.all([import('../../lib/pdfjs/pdf.min.mjs'), download(worker)])).then(([pdfjs]) => {
+    pdfjs.GlobalWorkerOptions.workerSrc = worker;
     return pdfjs;
   });
   engine.catch(() => (engine = null));
